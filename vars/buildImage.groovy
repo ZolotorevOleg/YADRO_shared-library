@@ -1,5 +1,5 @@
 def call() {
-    sh '''
-    docker compose build
-    '''
+    gitlabCommitStatus('build') {
+        sh 'docker-compose build'
+    }
 }

@@ -1,6 +1,8 @@
 def call() {
-    sh '''
-    mkdir -p reports
-    echo "пока что заглушка"
-    '''
+    gitlabCommitStatus('sast') {
+        sh '''
+        mkdir -p reports
+        echo "пока что заглушка"
+        '''
+    }
 }
