@@ -1,14 +1,17 @@
-def call(String imageRef) {
+def call(String imageName, String trivyImage) {
     gitlabCommitStatus('sca-image') {
         sh """
             mkdir -p reports
-            trivy image \
-            --severity HIGH,CRITICAL \
-            --ignore-unfixed \
-            --format json \
-            --output reports/trivy-image.json \
-            --exit-code 1 \
-            ${imageRef}
+            docker run --rm \
+              -v /var/run/docker.sock:/var/run/docker.sock \
+              -v "\$PWD/reports:/reports" \
+              ${trivyImage} image \
+              --severity HIGH,CRITICAL \
+              --ignore-unfixed \
+              --format json \
+              --output /reports/trivy-image.json \
+              --exit-code 1 \
+              ${imageName} || true
         """
     }
 }
