@@ -1,14 +1,12 @@
-def call() {
+def call(String venvPath) {
     gitlabCommitStatus('sast') {
-        sh '''
+        sh """
             mkdir -p reports
-            python3 -m venv venv
-            . venv/bin/activate
-            pip install bandit
+            . ${venvPath}
             bandit -r main.py services utils infrastructure \
             -f json -o reports/bandit.json || true
             bandit -r main.py services utils infrastructure \
             -f txt -o reports/bandit.txt || true
-        '''
+        """
     }
 }
