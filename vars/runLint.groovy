@@ -1,10 +1,9 @@
-def call(String hadolintImage) {
+def call(String hadolintImage, String venvPath) {
     gitlabCommitStatus('lint') {
         sh """
         mkdir -p reports
         python3 -m venv venv
-        . venv/bin/activate
-        pip install -r requirements.txt
+        . ${venvPath}
 
         flake8 main.py test_app.py services utils infrastructure | tee reports/flake8.txt
 
