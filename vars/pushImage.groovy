@@ -6,7 +6,7 @@ def call(String imageName, String imageTag) {
     )]) {
         sh """
             echo "\$DOCKER_PASSWORD" | docker login -u "\$DOCKER_USERNAME" --password-stdin
-            docker tag currency-service:1.0.0 ${imageName}:${imageTag}
+            docker tag currency-service:${imageTag} ${imageName}:${imageTag}
             docker push ${imageName}:${imageTag}
         """
     }
