@@ -2,7 +2,7 @@ def call(String venvPath) {
     gitlabCommitStatus('precommit') {
         sh """
             mkdir -p reports
-            . ${venvPath}
+            . ${venvPath}/bin/activate
             pre-commit run --all-files | tee reports/precommit.txt
         """
     }

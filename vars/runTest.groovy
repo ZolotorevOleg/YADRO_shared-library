@@ -1,7 +1,7 @@
 def call(String venvPath) {
     gitlabCommitStatus('test') {
         sh """
-        . ${venvPath}
+        . ${venvPath}/bin/activate
         pytest --junit-xml=reports/tests.xml test_app.py
         """
     }
