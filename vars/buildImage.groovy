@@ -12,8 +12,9 @@ VERSION=$VERSION
 AUTHOR=$AUTHOR
 PORT=$PORT
 EOF
-        export IMAGE_TAG=${imageTag}
-        docker-compose build currency-service
+            export IMAGE_TAG=${imageTag}
+            docker-compose build currency-service
         """
+        }
     }
 }
