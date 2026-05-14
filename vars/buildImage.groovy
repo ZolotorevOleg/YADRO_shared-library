@@ -13,7 +13,7 @@ AUTHOR=$AUTHOR
 PORT=$PORT
 EOF
             export IMAGE_TAG=${imageTag}
-            docker-compose build currency-service
+            docker compose build currency-service
         """
         }
     }
