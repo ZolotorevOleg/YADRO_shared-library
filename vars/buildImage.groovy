@@ -6,7 +6,7 @@ def call(String imageTag) {
             string(credentialsId: 'VERSION', variable: 'VERSION'),
             string(credentialsId: 'PORT', variable: 'PORT')
         ]) {
-            sh '''
+            sh """
             cat > .env <<EOF
 VERSION=$VERSION
 AUTHOR=$AUTHOR
